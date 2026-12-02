@@ -182,7 +182,7 @@ namespace Analogy.LogViewer.Server.Controllers
                 }
 
                 await factoriesManager.InitializeIfNeeded(dataProvider);
-                var messages = await dataProvider.Process(filePath, HttpContext.RequestAborted, new MessageHandler());
+                var messages = await dataProvider.Process(filePath, new MessageHandler(), HttpContext.RequestAborted);
                 return Ok(messages);
             }
             catch (Exception e)
