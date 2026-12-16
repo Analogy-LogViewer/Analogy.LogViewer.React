@@ -22,6 +22,19 @@ updates:
       timezone: "Asia/Jerusalem"
     open-pull-requests-limit: 10
 
+  - package-ecosystem: npm
+    directory: "/src/analogy.logviewer.client"
+    schedule:
+      interval: "weekly"
+      day: "friday"
+      time: "09:00"
+      timezone: "Asia/Jerusalem"
+    open-pull-requests-limit: 10
+    groups:
+      npm-all:
+        patterns:
+          - "*"
+
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
