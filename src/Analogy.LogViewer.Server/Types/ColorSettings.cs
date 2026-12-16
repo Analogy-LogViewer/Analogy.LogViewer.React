@@ -1,7 +1,7 @@
 ﻿using Analogy.Interfaces.DataTypes;
-using Newtonsoft.Json;
 using System.Drawing;
 using System.Runtime.CompilerServices;
+using System.Text.Json;
 
 namespace Analogy.LogViewer.Server.Types
 {
@@ -74,7 +74,7 @@ namespace Analogy.LogViewer.Server.Types
         public void SetColorForLogLevel(AnalogyLogLevel level, Color backgroundColor, Color textColor) => LogLevelColors[level] = (backgroundColor, textColor);
         public void SetHighlightColor(Color backgroundColor, Color textColor) => HighlightColor = (backgroundColor, textColor);
         public void SetNewMessagesColor(Color backgroundColor, Color textColor) => NewMessagesColor = (backgroundColor, textColor);
-        public string AsJson() => JsonConvert.SerializeObject(this);
-        public static ColorSettings FromJson(string fileName) => JsonConvert.DeserializeObject<ColorSettings>(fileName);
+        public string AsJson() => JsonSerializer.Serialize(this);
+        public static ColorSettings FromJson(string fileName) => JsonSerializer.Deserialize<ColorSettings>(fileName);
     }
 }

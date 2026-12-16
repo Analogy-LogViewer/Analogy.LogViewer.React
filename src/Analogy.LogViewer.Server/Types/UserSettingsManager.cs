@@ -1,11 +1,11 @@
-﻿using System.Diagnostics;
-using Analogy.CommonUtilities.ExtensionMethods;
+﻿using Analogy.CommonUtilities.ExtensionMethods;
 using Analogy.Interfaces.Factories;
 using Analogy.LogViewer.Intuitive;
 using Analogy.LogViewer.Server.Interfaces;
 using Analogy.LogViewer.Template.Managers;
-using Newtonsoft.Json;
+using System.Diagnostics;
 using System.Resources;
+using System.Text.Json;
 using static System.Net.Mime.MediaTypeNames;
 
 namespace Analogy.LogViewer.Server.Types
@@ -196,7 +196,7 @@ namespace Analogy.LogViewer.Server.Types
                 try
                 {
                     string data = File.ReadAllText(configFile);
-                    var settings = JsonConvert.DeserializeObject<UserSettings>(data);
+                    var settings = System.Text.Json.JsonSerializer.Deserialize<UserSettings>(data);
                     ApplyLocalSettings(settings);
                 }
                 catch (Exception e)
@@ -530,7 +530,7 @@ namespace Analogy.LogViewer.Server.Types
         {
             try
             {
-                return string.IsNullOrEmpty(data) ? new T() : JsonConvert.DeserializeObject<T>(data);
+                return string.IsNullOrEmpty(data) ? new T() : JsonSerializer.Deserialize<T>(data);
             }
             catch (Exception e)
             {
@@ -595,7 +595,7 @@ namespace Analogy.LogViewer.Server.Types
             {
                 UserSettings settings = CreateUserSettings();
                 settings.Version = version;
-                string data = JsonConvert.SerializeObject(settings);
+                string data = JsonSerializer.Serialize(settings);
                 File.WriteAllText(configFile, data);
             }
             catch (Exception e)
